@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0B2348" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var isDark =
+            stored === 'dark' ||
+            (stored !== 'light' &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var root = document.documentElement;
+          root.classList.toggle('dark', isDark);
+          root.style.colorScheme = isDark ? 'dark' : 'light';
+          root.style.backgroundColor = isDark ? '#0B1220' : '#FFFFFF';
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', isDark ? '#0B1220' : '#0B2348');
+        } catch (error) {}
+      })();
+    </script>
+    <meta
+      name="description"
+      content="Balamurugan V — Business Design Specialist crafting executive decks, pitch decks, infographics and data visualizations that turn complex ideas into powerful visual stories."
+    />
+    <meta name="author" content="Balamurugan V" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Balamurugan V | Business Design Specialist" />
+    <meta
+      property="og:description"
+      content="Transforming complex ideas into powerful visual presentations — executive decks, pitch decks, infographics and data visualization."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>Balamurugan V | Business Design Specialist</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
